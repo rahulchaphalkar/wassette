@@ -32,6 +32,9 @@ impl RuntimeContext {
         let mut linker = Linker::new(engine.as_ref());
         wasmtime_wasi::p2::add_to_linker_async(&mut linker)?;
         wasmtime_wasi_http::add_only_http_to_linker_async(&mut linker)?;
+        wasmtime_wasi_nn::wit::add_to_linker(&mut linker, |h: &mut WassetteWasiState<WasiState>| {
+            wasmtime_wasi_nn::wit::WasiNnView::new(&mut h.inner.table, &mut h.inner.nn)
+        })?;
         wasmtime_wasi_config::add_to_linker(
             &mut linker,
             |h: &mut WassetteWasiState<WasiState>| WasiConfig::from(&h.inner.wasi_config_vars),

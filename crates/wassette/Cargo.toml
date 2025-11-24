@@ -30,6 +30,7 @@ wasmtime = { workspace = true }
 wasmtime-wasi = { workspace = true }
 wasmtime-wasi-http = { workspace = true }
 wasmtime-wasi-config = { workspace = true }
+wasmtime-wasi-nn = { workspace = true }
 
 [dev-dependencies]
 proptest = "1.8"

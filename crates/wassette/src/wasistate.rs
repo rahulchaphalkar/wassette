@@ -91,6 +91,7 @@ pub struct WasiState {
     pub ctx: WasiCtx,
     pub table: wasmtime_wasi::ResourceTable,
     pub http: wasmtime_wasi_http::WasiHttpCtx,
+    pub nn: wasmtime_wasi_nn::wit::WasiNnCtx,
     pub wasi_config_vars: WasiConfigVariables,
     pub resource_limiter: Option<CustomResourceLimiter>,
     /// Tracks the last permission error that occurred during execution
@@ -160,6 +161,7 @@ impl WasiStateTemplate {
             ctx: ctx_builder.build(),
             table: wasmtime_wasi::ResourceTable::default(),
             http: WasiHttpCtx::new(),
+            nn: wasmtime_wasi_nn::wit::WasiNnCtx::new(Vec::<wasmtime_wasi_nn::Backend>::new(), wasmtime_wasi_nn::Registry::from(wasmtime_wasi_nn::InMemoryRegistry::new())),
             wasi_config_vars: WasiConfigVariables::from_iter(self.config_vars.clone()),
             resource_limiter: self
                 .store_limits
